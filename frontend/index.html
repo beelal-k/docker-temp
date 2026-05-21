@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Docker Live Demo</title>
+    <!-- Tailwind CSS for rapid styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- HTMX library for seamless AJAX updates -->
+    <script src="https://unpkg.com/htmx.org@1.9.10"></script>
+</head>
+<body class="bg-gray-100 min-h-screen flex items-center justify-center">
+    <div class="bg-white p-8 rounded-lg shadow-md w-full max-w-md">
+        <h1 class="text-2xl font-bold text-center text-gray-800 mb-6">Docker Tasks</h1>
+
+        <!-- Form makes a POST request, targets our ul list, and clears itself on submit -->
+        <form hx-post="http://localhost:8080/todos" 
+              hx-target="#todo-list" 
+              hx-swap="innerHTML"
+              hx-on="htmx:afterRequest: this.reset()"
+              class="flex gap-2 mb-6">
+            <input type="text" name="title" placeholder="What needs doing?" required
+                   class="flex-1 px-4 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
+            <button type="submit" 
+                    class="bg-blue-500 text-white px-4 py-2 rounded-md hover:bg-blue-600 transition">
+                Add
+            </button>
+        </form>
+
+        <!-- Triggers a GET request as soon as the page loads -->
+        <ul id="todo-list" 
+            hx-get="http://localhost:8080/todos" 
+            hx-trigger="load" 
+            class="space-y-2 max-h-60 overflow-y-auto">
+            <li class="text-gray-500 text-center py-4">Loading...</li>
+        </ul>
+    </div>
+</body>
+</html>

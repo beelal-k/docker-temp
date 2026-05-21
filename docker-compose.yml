@@ -1,0 +1,17 @@
+version: '3.8'
+
+services:
+   frontend:
+      build: ./frontend
+      ports:
+         - "3000:80"
+   backend:
+      build: ./backend
+      ports:
+         - "8080:8080"
+      volumes:
+        - todo-data:/app/data
+
+volumes:
+  todo-data:
+
